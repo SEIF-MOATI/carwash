@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HomeWash - Car Wash at Your Door</title>
+  <style>
+    :root {
+      --blue: #1a73c9;
+      --blue-dark: #135a9e;
+      --light: #f5f9fc;
+      --text: #24313f;
+      --muted: #6b7a86;
+      --white: #ffffff;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      padding: 18px 0;
+      border-bottom: 1px solid #e6edf2;
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--blue);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--text); }
+    .btn {
+      display: inline-block;
+      background: var(--blue);
+      color: var(--white);
+      padding: 12px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--blue-dark); }
+    .btn-outline {
+      background: transparent;
+      color: var(--blue);
+      border: 2px solid var(--blue);
+    }
+    .btn-outline:hover { background: #eef6fd; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, #eef6fd 0%, var(--white) 100%);
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+    .hero .tag {
+      display: inline-block;
+      background: #dceefb;
+      color: var(--blue-dark);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 2.6rem;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+    .hero h1 .accent { color: var(--blue); }
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 28px;
+    }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .hero-note {
+      margin-top: 28px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .hero-note strong { color: var(--text); }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .section-title h2 {
+      font-size: 1.9rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+    .section-title p { color: var(--muted); font-size: 1.05rem; }
+
+    /* Services */
+    .services { background: var(--light); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid #e3ebf1;
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .card.featured {
+      border: 2px solid var(--blue);
+      position: relative;
+    }
+    .badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--blue);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .card .icon { font-size: 2rem; margin-bottom: 10px; }
+    .card h3 { font-size: 1.2rem; margin-bottom: 6px; }
+    .card .price {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin: 10px 0 14px;
+    }
+    .card .price span { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+    .card ul {
+      list-style: none;
+      text-align: left;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .card ul li { padding: 5px 0; padding-left: 20px; position: relative; }
+    .card ul li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #2a9d5c;
+      font-weight: 700;
+    }
+
+    /* How it works */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+    .step-num {
+      width: 44px;
+      height: 44px;
+      background: #dceefb;
+      color: var(--blue);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+    .step h3 { margin-bottom: 6px; font-size: 1.1rem; }
+    .step p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Booking */
+    .booking { background: var(--light); }
+    .booking-wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 1px solid #e3ebf1;
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #ccd8e2;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fbfdff;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(26, 115, 201, 0.1);
+    }
+    .field textarea { resize: vertical; min-height: 80px; }
+    .form-actions { margin-top: 8px; }
+    .form-actions .btn { width: 100%; padding: 14px; font-size: 1rem; }
+    .form-note {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .success {
+      display: none;
+      text-align: center;
+      padding: 24px 10px;
+    }
+    .success .check {
+      width: 56px;
+      height: 56px;
+      background: #e7f6ee;
+      color: #2a9d5c;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+    }
+    .success h3 { font-size: 1.4rem; margin-bottom: 8px; }
+    .success p { color: var(--muted); margin-bottom: 18px; }
+    .success .summary {
+      text-align: left;
+      background: var(--light);
+      border-radius: 8px;
+      padding: 16px 18px;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+    .success .summary div { padding: 4px 0; }
+    .success .summary span { color: var(--muted); }
+
+    /* Footer */
+    footer {
+      padding: 36px 0;
+      border-top: 1px solid #e6edf2;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer .footer-brand {
+      font-weight: 700;
+      color: var(--blue);
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+    footer .footer-contact { margin-top: 10px; }
+    footer a { color: var(--blue); text-decoration: none; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .cards, .steps, .form-row { grid-template-columns: 1fr; }
+      .booking-wrap { padding: 24px 20px; }
+      .header-inner .btn-outline { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="#">Home<span>Wash</span></a>
+      <a class="btn" href="#book">Book a Wash</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="tag">We come to you</div>
+      <h1>Your car, washed<br><span class="accent">at your home.</span></h1>
+      <p>Skip the line. We bring everything we need and leave your car spotless while you relax at home.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#book">Book Now</a>
+        <a class="btn btn-outline" href="#services">See Prices</a>
+      </div>
+      <p class="hero-note"><strong>Simple.</strong> Pick a time, we show up, your car shines.</p>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Simple pricing</h2>
+        <p>Choose the wash that fits your car. No hidden fees.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="icon">🚗</div>
+          <h3>Basic Wash</h3>
+          <div class="price">$25 <span>/ car</span></div>
+          <ul>
+            <li>Exterior hand wash</li>
+            <li>Wheel cleaning</li>
+            <li>Window cleaning</li>
+            <li>Tire shine</li>
+          </ul>
+        </div>
+        <div class="card featured">
+          <div class="badge">Most Popular</div>
+          <div class="icon">✨</div>
+          <h3>Full Wash</h3>
+          <div class="price">$45 <span>/ car</span></div>
+          <ul>
+            <li>Everything in Basic</li>
+            <li>Interior vacuum</li>
+            <li>Dashboard wipe-down</li>
+            <li>Door jambs cleaned</li>
+            <li>Air freshener</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="icon">💎</div>
+          <h3>Premium Detail</h3>
+          <div class="price">$80 <span>/ car</span></div>
+          <ul>
+            <li>Everything in Full</li>
+            <li>Hand wax &amp; polish</li>
+            <li>Deep interior clean</li>
+            <li>Seat &amp; mat shampoo</li>
+            <li>Leather conditioning</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="container">
+      <div class="section-title">
+        <h2>How it works</h2>
+        <p>Three easy steps to a clean car.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Book online</h3>
+          <p>Pick a service and a time that works for you.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>We come to you</h3>
+          <p>Our team arrives at your home with all the equipment.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Enjoy your clean car</h3>
+          <p>Relax while we do the work. Pay when it's done.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="booking" id="book">
+    <div class="container">
+      <div class="section-title">
+        <h2>Book your wash</h2>
+        <p>Fill in the details and we'll confirm your appointment.</p>
+      </div>
+      <div class="booking-wrap">
+        <form id="bookingForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" placeholder="John Smith" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="address">Home address</label>
+            <input type="text" id="address" name="address" placeholder="123 Main St, City" required>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="service">Service</label>
+              <select id="service" name="service" required>
+                <option value="">Select a service</option>
+                <option value="Basic Wash ($25)">Basic Wash — $25</option>
+                <option value="Full Wash ($45)">Full Wash — $45</option>
+                <option value="Premium Detail ($80)">Premium Detail — $80</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="vehicle">Vehicle type</label>
+              <select id="vehicle" name="vehicle" required>
+                <option value="">Select type</option>
+                <option value="Sedan">Sedan</option>
+                <option value="SUV">SUV / Crossover</option>
+                <option value="Truck">Truck</option>
+                <option value="Van">Van</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="date">Preferred date</label>
+              <input type="date" id="date" name="date" required>
+            </div>
+            <div class="field">
+              <label for="time">Preferred time</label>
+              <select id="time" name="time" required>
+                <option value="">Select a time</option>
+                <option value="8:00 AM">8:00 AM</option>
+                <option value="9:00 AM">9:00 AM</option>
+                <option value="10:00 AM">10:00 AM</option>
+                <option value="11:00 AM">11:00 AM</option>
+                <option value="12:00 PM">12:00 PM</option>
+                <option value="1:00 PM">1:00 PM</option>
+                <option value="2:00 PM">2:00 PM</option>
+                <option value="3:00 PM">3:00 PM</option>
+                <option value="4:00 PM">4:00 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="notes">Notes (optional)</label>
+            <textarea id="notes" name="notes" placeholder="Gate code, where to park, special requests..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn">Confirm Booking</button>
+          </div>
+          <p class="form-note">No payment now. Pay after your wash is done.</p>
+        </form>
+
+        <div class="success" id="successMessage">
+          <div class="check">✓</div>
+          <h3>Booking received!</h3>
+          <p>Thanks! We'll contact you shortly to confirm your appointment.</p>
+          <div class="summary" id="bookingSummary"></div>
+          <p class="form-note" style="margin-bottom:16px;">To finish sending this request, you can also call or text us with these details.</p>
+          <a class="btn btn-outline" href="#" id="newBooking">Make another booking</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-brand">HomeWash</div>
+      <div>Car wash at your door. Simple, convenient, spotless.</div>
+      <div class="footer-contact">
+        Call or text: <a href="tel:+15551234567">(555) 123-4567</a> &nbsp;·&nbsp;
+        <a href="mailto:hello@homewash.example">hello@homewash.example</a>
+      </div>
+      <div style="margin-top: 14px; font-size: 0.8rem;">&copy; 2026 HomeWash. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Set minimum date to today
+    (function () {
+      var dateInput = document.getElementById('date');
+      var today = new Date();
+      var yyyy = today.getFullYear();
+      var mm = String(today.getMonth() + 1).padStart(2, '0');
+      var dd = String(today.getDate()).padStart(2, '0');
+      dateInput.min = yyyy + '-' + mm + '-' + dd;
+    })();
+
+    // Handle booking form
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var name = document.getElementById('name').value.trim();
+      var phone = document.getElementById('phone').value.trim();
+      var address = document.getElementById('address').value.trim();
+      var service = document.getElementById('service').value;
+      var vehicle = document.getElementById('vehicle').value;
+      var date = document.getElementById('date').value;
+      var time = document.getElementById('time').value;
+      var notes = document.getElementById('notes').value.trim();
+
+      // Format date for display
+      var dateDisplay = date;
+      if (date) {
+        var parts = date.split('-');
+        var d = new Date(parts[0], parts[1] - 1, parts[2]);
+        dateDisplay = d.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      }
+
+      var summaryHtml =
+        '<div><span>Name:</span> ' + escapeHtml(name) + '</div>' +
+        '<div><span>Phone:</span> ' + escapeHtml(phone) + '</div>' +
+        '<div><span>Address:</span> ' + escapeHtml(address) + '</div>' +
+        '<div><span>Service:</span> ' + escapeHtml(service) + '</div>' +
+        '<div><span>Vehicle:</span> ' + escapeHtml(vehicle) + '</div>' +
+        '<div><span>When:</span> ' + escapeHtml(dateDisplay) + ' at ' + escapeHtml(time) + '</div>';
+
+      if (notes) {
+        summaryHtml += '<div><span>Notes:</span> ' + escapeHtml(notes) + '</div>';
+      }
+
+      document.getElementById('bookingSummary').innerHTML = summaryHtml;
+      document.getElementById('bookingForm').style.display = 'none';
+      document.getElementById('successMessage').style.display = 'block';
+
+      // Scroll the confirmation into view on small screens
+      document.getElementById('book').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // New booking button
+    document.getElementById('newBooking').addEventListener('click', function (e) {
+      e.preventDefault();
+      document.getElementById('bookingForm').reset();
+      document.getElementById('bookingForm').style.display = 'block';
+      document.getElementById('successMessage').style.display = 'none';
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
